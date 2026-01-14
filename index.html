@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - José DELIMAVALENTE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8B5CF6 0%, #DC2626 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            font-size: 1.3em;
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8B5CF6;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8B5CF6;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        section {
+            background: white;
+            margin: 40px auto;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #8B5CF6;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #8B5CF6, #DC2626);
+            border-radius: 2px;
+        }
+
+        .projets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .projet {
+            background: linear-gradient(135deg, #f5f7fa 0%, #fecaca 100%);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .projet::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B5CF6 0%, #DC2626 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .projet:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .projet:hover::before {
+            opacity: 0.1;
+        }
+
+        .projet h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #8B5CF6;
+            position: relative;
+        }
+
+        .projet p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .projet strong {
+            color: #DC2626;
+        }
+
+        .projet a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #DC2626 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .projet a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .competences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .competence {
+            background: linear-gradient(135deg, #8B5CF6 0%, #DC2626 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .competence:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .competence i {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B5CF6 0%, #DC2626 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            color: white;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .about-text {
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-info a {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #DC2626 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .contact-info a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .projets-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>José DELIMAVALENTE</h1>
+        <p>Bachelor Développeur - 2ème année</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="about">
+        <h2>À propos de moi</h2>
+        <div class="about-content">
+            <div class="profile-img">JD</div>
+            <div class="about-text">
+                <p>Passionné par le développement web et les nouvelles technologies, je suis actuellement en 2ème année de Bachelor Développeur. Mon objectif est de créer des expériences web innovantes et performantes.</p>
+                <p style="margin-top: 15px;">Je m'intéresse particulièrement au développement front-end et à la création d'interfaces utilisateur modernes et intuitives.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projets">
+        <h2>Mes Projets</h2>
+        <div class="projets-grid">
+            <div class="projet">
+                <h3>🎮 Projet MESI</h3>
+                <p>Site de publication de jeux rétro en ligne permettant aux joueurs de découvrir et partager des classiques du jeu vidéo.</p>
+                <p><strong>Technologies :</strong> HTML, CSS, JavaScript</p>
+                <p><strong>Fonctionnalités :</strong> Catalogue de jeux, système de recherche, interface responsive</p>
+                <a href="#">Voir le code</a>
+            </div>
+            
+            <div class="projet">
+                <h3>💼 Portfolio Personnel</h3>
+                <p>Développement de ce portfolio pour présenter mes compétences et projets de manière professionnelle.</p>
+                <p><strong>Technologies :</strong> HTML5, CSS3, JavaScript</p>
+                <p><strong>Fonctionnalités :</strong> Design moderne, animations fluides, responsive design</p>
+                <a href="#">Voir le code</a>
+            </div>
+            
+            <div class="projet">
+                <h3>🚀 Projet à venir</h3>
+                <p>En cours de développement... Restez connecté pour découvrir mes prochaines réalisations !</p>
+                <p><strong>Technologies :</strong> À définir</p>
+                <a href="#" style="opacity: 0.6; cursor: not-allowed;">Bientôt disponible</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="competences">
+        <h2>Compétences</h2>
+        <div class="competences-grid">
+            <div class="competence">
+                <i>💻</i>
+                <h3>HTML / CSS</h3>
+                <p>Maîtrise des standards web</p>
+            </div>
+            <div class="competence">
+                <i>⚡</i>
+                <h3>JavaScript</h3>
+                <p>Développement interactif</p>
+            </div>
+            <div class="competence">
+                <i>🔧</i>
+                <h3>Git / GitHub</h3>
+                <p>Gestion de versions</p>
+            </div>
+            <div class="competence">
+                <i>📱</i>
+                <h3>Responsive Design</h3>
+                <p>Interfaces adaptatives</p>
+            </div>
+            <div class="competence">
+                <i>🎨</i>
+                <h3>UI/UX</h3>
+                <p>Design d'interfaces</p>
+            </div>
+            <div class="competence">
+                <i>🚀</i>
+                <h3>Performance</h3>
+                <p>Optimisation web</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contactez-moi</h2>
+        <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px;">
+            N'hésitez pas à me contacter pour discuter de vos projets ou d'opportunités de collaboration !
+        </p>
+        <div class="contact-info">
+            <a href="mailto:jose.delimavalente@email.fr">📧 jilvalente007@gmail.com</a>
+            <a href="https://github.com" target="_blank">💻 GitHub</a>
+            <a href="https://linkedin.com" target="_blank">💼 LinkedIn</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 José DELIMAVALENTE - Tous droits réservés</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Développé avec passion 💜</p>
+    </footer>
+
+    <script>
+        // Animation au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 1s ease';
+                }
+            });
+        });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
